@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Dashboard: New → Blueprint → connect repo (this file at repo root).
+
+services:
+  - type: web
+    name: savory-atlas
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_GEMINI_API_KEY
+        sync: false
